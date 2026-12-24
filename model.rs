@@ -39,6 +39,7 @@ fn explore(mut g: Game, refund: bool, edges: &mut usize) -> bool {
                     }
                 }
                 *edges += 1;
+                assert_eq!(n.early, if initial == side { 1 } else { -1 });
                 let safe = last == side;
                 if n.room != g.room
                     || n.shot != if safe { 1 } else { -1 }

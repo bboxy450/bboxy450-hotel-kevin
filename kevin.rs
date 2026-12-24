@@ -60,7 +60,7 @@ impl Game {
             shot: 0,
             turn: 0,
             held: 0,
-            early: -1,
+            early: 0,
             room: -1,
         }
     }
@@ -92,6 +92,7 @@ impl Game {
             };
             self.age = 0.;
             self.shot = 0;
+            self.early = 0;
             self.shade = 0;
         }
         if press != 0 {
@@ -113,7 +114,7 @@ impl Game {
     }
     fn deadline(&self) -> f32 {
         if self.turn == 0 {
-            0.48
+            0.98
         } else {
             1.85 - 0.24 * self.hearts as f32
         }

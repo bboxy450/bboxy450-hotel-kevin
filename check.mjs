@@ -59,7 +59,7 @@ for(const target of sides){
     if(n>1)wait(18)
     const camera=state[side]
     frame(-camera)
-    if(n>1)wait(8)
+    wait(7)
     frame(camera)
     flash()
     assert.equal(state[early],-1)
@@ -75,4 +75,22 @@ state.set(initial)
 frame(-1);flash();wait(18);frame(-1);flash()
 assert.equal(state[shot],-1)
 assert.equal(state[hearts],0)
+// Cover before both shutters. Swap away after the amber exposure alone.
+for (const last of [-1,1]) {
+  state.set(initial)
+  frame(-1);wait(7)
+  assert.equal(state[early],1)
+  frame(last);flash()
+  assert.equal(state[early],1)
+  assert.equal(state[shot],-last)
+}
+// Each new gull must re-arm. A late rescue loses the hypothetical early trip.
+state.set(initial)
+frame(-1);flash();wait(18)
+assert.equal(state[early],0)
+frame(-1);wait(7);frame(1);flash()
+assert.equal(state[early],-1)
+assert.equal(state[shot],1)
+assert.equal(state[hearts],2)
+assert.equal(game.score(1,state[early]),0)
 console.log('WASM keyboard, touch coordinates, recovery, blocked leak, both rooms and replay passed')
