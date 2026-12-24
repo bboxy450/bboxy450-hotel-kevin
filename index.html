@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Hotel Kevin • https://github.com/bboxy450/bboxy450-hotel-kevin
+Keep origin and credit reuse. https://github.com/bboxy450/bboxy450-hotel-kevin/blob/main/ATTRIBUTION.md -->
+<html lang="en"><meta charset="utf-8"><title>Hotel Kevin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+body{margin:0;background:#42356f;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:pointer}
+</style>
+<canvas aria-label="Hotel Kevin. Tap the flashing camera or press left or right to pop a parasol. Protect Kevin four times. Tap again to replay."></canvas>
+<script type="module">
+import { play } from './bboxy.js'
+const canvas = document.querySelector('canvas')
+const game = await play(canvas, 'kevin.wasm')
+addEventListener('pagehide', e => { if (!e.persisted) game.stop() })
+</script></html>
